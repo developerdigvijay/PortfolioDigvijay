@@ -274,7 +274,6 @@ body {
     line-height: 1.25;
 }
 
-.get-in-touch,
 .browse-my-work .browse-link {
     color: #fff;
     background: linear-gradient(45deg,
@@ -295,11 +294,113 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-.get-in-touch {
-    display: inline-flex;
+/* From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/pretty-goose-7
+   MIT License, Copyright (c) marcelodolza (Marcelo Dolza) */
+.pearl-button {
+    --pearl-radius: 999px;
+    appearance: none;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--pearl-radius);
+    outline: none;
+    background: #080808;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.16),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+        0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.pearl-button__wrap {
+    display: grid;
+    place-items: center;
+    min-width: 150px;
+    height: 46px;
+    padding: 0 18px;
+    border-radius: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.pearl-button__label {
+    display: flex;
     align-items: center;
     gap: 8px;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.2s ease;
 }
+
+.pearl-button__label span:nth-child(2) {
+    display: none;
+}
+
+.pearl-button__wrap::before,
+.pearl-button__wrap::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.pearl-button__wrap::before {
+    inset: -65% -15% 20%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pearl-button__wrap::after {
+    inset: 9px 8px 18px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: inset 0 8px 8px -8px rgba(255, 255, 255, 0.8);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 65%);
+}
+
+.pearl-button:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.2),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.65),
+        0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.pearl-button:hover .pearl-button__label {
+    transform: translateY(-1px);
+}
+
+.pearl-button:hover .pearl-button__label span:nth-child(1) {
+    display: none;
+}
+
+.pearl-button:hover .pearl-button__label span:nth-child(2) {
+    display: inline-block;
+}
+
+.pearl-button:hover .pearl-button__wrap::before {
+    transform: translateY(-5%);
+}
+
+.pearl-button:hover .pearl-button__wrap::after {
+    opacity: 0.45;
+}
+
+.pearl-button:active {
+    transform: translateY(2px);
+}
+
+.pearl-button:focus-visible {
+    outline: 2px solid #ffe7ff;
+    outline-offset: 4px;
+}
+
 .text-gray {
     color: var(--text-muted);
 }
@@ -421,6 +522,8 @@ a:focus-visible {
     gap: 20px;
 }
 
+/* From Uiverse.io by SouravBandyopadhyay - https://uiverse.io/SouravBandyopadhyay/giant-squid-24
+   MIT License, Copyright (c) SouravBandyopadhyay (Sourav Bandyopadhyay) */
 .service-card {
     display: flex;
     flex-direction: column;
@@ -431,6 +534,79 @@ a:focus-visible {
     background: rgba(17, 21, 24, 0.72);
     border: 1px solid var(--border);
     border-radius: 24px;
+}
+
+.uiverse-service-card {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(23, 29, 32, 0.96), rgba(13, 16, 18, 0.98));
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.uiverse-service-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -16px;
+    right: -16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #86b5a0, #2f5a4c);
+    transform: scale(1);
+    transform-origin: 50% 50%;
+    transition: transform 0.35s ease-out;
+}
+
+.uiverse-service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168, 230, 204, 0.28);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+.uiverse-service-card:hover::before {
+    transform: scale(28);
+}
+
+.uiverse-service-card h3,
+.uiverse-service-card .service-description,
+.uiverse-service-card .service-number,
+.uiverse-service-card .service-tags {
+    transition: color 0.5s ease-out, background-color 0.5s ease-out, border-color 0.5s ease-out;
+}
+
+.uiverse-service-card:hover h3,
+.uiverse-service-card:hover .service-description,
+.uiverse-service-card:hover .service-number {
+    color: #f4fff9;
+}
+
+.uiverse-service-card:hover .service-tags li {
+    color: #effff7;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.uiverse-card-corner {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 0 23px 0 32px;
+    background: linear-gradient(135deg, #9bd1ba, #3f7160);
+}
+
+.uiverse-card-corner span {
+    margin: -4px -4px 0 0;
+    color: #0b1110;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
 }
 
 .service-number {
@@ -537,7 +713,7 @@ a:focus-visible {
 
 .card {
     width: 100%;
-    max-width: 720px;
+    max-width: 500px;
     background: linear-gradient(150deg, var(--surface-raised), var(--surface));
     border: 1px solid var(--border);
     border-radius: 20px;
@@ -545,7 +721,7 @@ a:focus-visible {
     overflow: hidden;
     position: relative;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out, border-color 0.25s ease-in-out;
 }
 
 .card:hover {
@@ -736,6 +912,20 @@ a:focus-visible {
 
 /* Add media query for mobile devices */
 @media screen and (max-width: 768px) {
+    .pearl-button {
+        height: 44px;
+    }
+
+    .pearl-button__wrap {
+        min-width: 138px;
+        height: 42px;
+        padding: 0 15px;
+    }
+
+    .pearl-button__label {
+        font-size: 13px;
+    }
+
     .intro-icon img {
         width: clamp(120px, 32vw, 180px);
         height: clamp(120px, 32vw, 180px);
