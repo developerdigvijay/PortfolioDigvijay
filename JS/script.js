@@ -74,6 +74,32 @@ window.addEventListener('scroll', updateCurrentNavigation, { passive: true });
 window.addEventListener('resize', updateCurrentNavigation);
 updateCurrentNavigation();
 
+const projectsToggle = document.querySelector('.projects-toggle');
+const extraProjects = Array.from(document.querySelectorAll('#project-list > .card')).slice(3);
+
+if (extraProjects.length > 0) {
+    function setProjectsExpanded(expanded) {
+        extraProjects.forEach(card => { card.hidden = !expanded; });
+        projectsToggle.setAttribute('aria-expanded', String(expanded));
+        projectsToggle.textContent = expanded ? 'Show fewer projects' : 'Show more projects';
+    }
+
+    setProjectsExpanded(false);
+    projectsToggle.hidden = false;
+
+    projectsToggle.addEventListener('click', () => {
+        const expand = projectsToggle.getAttribute('aria-expanded') === 'false';
+        setProjectsExpanded(expand);
+        if (expand) {
+            extraProjects[0].tabIndex = -1;
+            extraProjects[0].focus();
+        } else {
+            projectsToggle.focus();
+            projectsToggle.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+    });
+}
+
 function createParticle() {
     if (particlePool.length >= maxParticles) return;
 
@@ -120,7 +146,7 @@ const sections = document.querySelectorAll(`
     .introduction-container,
     .worked-with,
     .browse-my-work,
-    .card-container,
+    #projects,
     .footer
 `);
 
